@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Quest to You</title>
+<meta name="claude:search" content="A romantic five-chapter adventure game for a long-distance anniversary. The player sails a small boat between two shores at night: answers a question, mends a torn picture, finds a missing word, steers past rocks collecting lanterns, and opens a lighthouse with a date to read a letter. Twilight illustration. Also a memory hunt or love letter game.">
+<link href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#17132f;--sea:#251d49;--plum:#6b3163;--rose:#f0a09a;--lamp:#ffd08c;--text:#fcebe6;--soft:#cdb6cf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--sea),var(--night) 80vh);background-color:var(--night);color:var(--text);font:400 18px/1.55 Bellota,Georgia,serif}
+main{max-width:460px;margin:0 auto;padding:0 20px 40px}
+h1,h2{line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+p{margin:12px 0 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{display:block;width:100%;height:min(57.5vw,38vh,300px);background:var(--night)}
+#dawn{opacity:0;transition:opacity 2s}
+#boat{transition:transform 2.4s ease-in-out}
+#bob{animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-1.5px) rotate(-2deg)}to{transform:translateY(1.5px) rotate(2deg)}}
+.edge{stroke:var(--lamp);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .5s}
+.edge.on{stroke-dashoffset:0}
+.st{fill:#8d7fae;transition:fill 1s}
+.st.on{fill:var(--lamp)}
+#beam{opacity:.12;transition:opacity 2s}
+</style>
+<svg id="scene" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A small boat sailing at night from one shore to a lighthouse on the other">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17132f"/><stop offset=".65" stop-color="#4a2858"/><stop offset="1" stop-color="#a4526f"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a63"/><stop offset=".6" stop-color="#c9657a"/><stop offset="1" stop-color="#ffc08f"/></linearGradient>
+<linearGradient id="ray" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd08c"/><stop offset="1" stop-color="#ffd08c" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="-600" width="1600" height="180" fill="url(#sky)"/><rect id="dawn" x="-600" width="1600" height="180" fill="url(#warm)"/>
+<g id="dots" fill="#fcebe6"></g><g id="heart"></g>
+<path id="beam" d="M352 106 L40 78 L40 150 Z" fill="url(#ray)"/>
+<rect x="-600" y="178" width="1600" height="60" fill="#251d49"/>
+<path d="M-600 186 V165 H-10 Q30 158 62 180 L70 186Z" fill="#17132f"/>
+<path d="M14 166V148l12-10 12 10v18z" fill="#17132f"/><rect x="22" y="151" width="8" height="9" fill="#ffd08c"/>
+<path d="M322 186 Q344 160 380 164 H1000 V186Z" fill="#17132f"/>
+<path d="M344 166l4-52h10l4 52z" fill="#e9c9cb"/><path d="M346.500 134h13l1 13h-15z" fill="#b8506b"/><path d="M345 114h16v-3h-16zM347 101h12l-6-8z" fill="#17132f"/><rect x="348" y="101" width="10" height="10" fill="#ffd08c"/>
+<g id="boat" transform="translate(84 182)"><g id="bob"><path d="M-14 0h28l-5 8h-18z" fill="#17132f"/><path d="M0 -2V-28L13 -4z" fill="#fcebe6"/><path d="M-2 -2V-22L-11 -4z" fill="#f0a09a"/><circle cx="-13" cy="-2" r="2" fill="#ffd08c"/></g></g>
+<g stroke="#8b6a94" stroke-width="1" stroke-linecap="round" opacity=".6"><path d="M90 202h34M170 212h50M250 200h26M300 216h30M130 222h20M20 208h30M360 204h24"/></g>
+</svg>
+<style>
+#play{padding-top:22px}
+#play h1{font-size:2.3rem}#play h2{font-size:1.7rem}
+.chap{color:var(--rose);margin:0 0 4px;font-size:1rem}
+.note{color:var(--soft);font-size:.92rem}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.go{background:var(--lamp);color:#2b1836;font-weight:700;border:0;border-radius:999px;padding:13px 30px;margin-top:22px}
+.go:hover{background:#ffe0b0}
+.quiet{background:none;border:0;padding:12px 0;margin:10px 0 0 20px;color:var(--rose);text-decoration:underline;text-underline-offset:4px}
+.opts{display:grid;margin-top:16px}
+.opts button{background:none;border:0;border-bottom:1px solid #6d5a8a;text-align:left;padding:15px 4px}
+.opts button:hover{color:var(--lamp);border-color:var(--lamp)}
+.opts button.no{color:#9c8bb0;text-decoration:line-through}
+input{font:inherit;font-size:1.4rem;width:100%;background:none;color:var(--lamp);border:0;border-bottom:2px solid var(--rose);padding:8px 2px;margin-top:18px;border-radius:0}
+.msg{min-height:1.6em;color:var(--rose);font-style:italic}
+.memory{font-size:1.45rem;line-height:1.4;font-style:italic;animation:rise 1.4s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:16px}
+#grid button{aspect-ratio:3/4;border:0;padding:0;background-size:300% 300%}
+#grid button.sel{outline:3px solid var(--lamp);outline-offset:-3px}
+#grid.whole{gap:0}
+#sail{display:block;width:100%;aspect-ratio:4/5;margin-top:16px;border-radius:14px;touch-action:none;cursor:ew-resize}
+.dials{display:flex;gap:28px;margin-top:20px}
+.dial{display:grid;justify-items:center;gap:4px}
+.dial b{font-size:2.6rem;line-height:1;min-width:2ch;text-align:center;color:var(--lamp);font-variant-numeric:tabular-nums}
+.dial button{background:#3a2d63;border:0;border-radius:999px;padding:9px 20px;min-width:104px}
+.dial button:hover{background:#503d80}
+.pol{margin:20px auto 0;background:#fcebe6;padding:10px 10px 0;border-radius:4px;max-width:300px;transform:rotate(-2deg);box-shadow:0 10px 30px #0008;animation:rise 1.6s}
+.pol img{display:block;width:100%;border-radius:2px}
+.pol figcaption{color:#2b1836;text-align:center;padding:8px 0 10px;font-size:1rem}
+.gal{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.gal .pol{margin:0;flex:1;max-width:140px;padding:6px 6px 0}
+.gal .pol:nth-child(2){transform:rotate(3deg) translateY(8px)}
+.gal figcaption{font-size:.8rem;padding:5px 0 7px}
+.letter{white-space:pre-line;font-size:1.2rem;line-height:1.7;animation:rise 2s}
+</style>
+<main><div id="play"></div></main>
+<script>
+// ===== YOUR STORY: change the words here =====
+const C={
+ sample:false,                      // change to true to show the "placeholder" note
+ to:"my love",
+ question:"Where did we make out first?",
+ options:["My house","Trincas","Diya's house","Your house"],
+ answer:1,                          // position of the right option, counting from 0
+ photo:"images/jigsaw.jpg",         // the jigsaw picture (portrait, 3:4)
+ riddle:"The last thing I want to say to you every day is good night, ____.",
+ word:"mi amor",                    // the hidden words; capitals and extra spaces do not matter
+ wordHint:"It's Spanish, and it's you.",
+ day:28, month:12,                  // your special date
+ dateHint:"A winter day, just before the year runs out.",
+ memories:[
+  "Trincas. Of all the tables in the city, that one will always be ours.",
+  "Even in pieces, I would know this picture anywhere. It is the one I look at when the day is long.",
+  "Good night, mi amor. Three words I never get tired of saying, and three more: I love you.",
+  "You have always been the light I steer by. I love you."],
+ pics:{                             // photos shown after a chapter, by chapter number (0 = first)
+  2:{src:"images/oct19.jpg",cap:"19 October"},
+  3:{src:"images/oct24.jpg",cap:"24 October"}},
+ letter:"You crossed a whole sea to read this, so let me say it plainly: I love you.\n\nDistance has taught me what closeness is. It is your voice at the end of a hard day. It is saving every little story because it doesn't feel finished until I've told you.\n\nSomeday there won't be any distance left between us. Until then, I'll be right here, missing you, counting the days, and loving you a little more each one.\n\nHappy anniversary, mi amor. I love you, always."
+};
+// =============================================
+const NS="http://www.w3.org/2000/svg",$=s=>document.querySelector(s),play=$("#play");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={step:-1,won:false},stop=()=>{};
+// sky
+const P=[[200,120],[158,80],[176,50],[200,66],[224,50],[242,80]];
+const add=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+for(let i=0;i<70;i++)add($("#dots"),"circle",{cx:(i*137.5)%900-250,cy:(i*47.3)%135,r:i%5?.6:1.1,opacity:.35+(i%4)*.12});
+P.forEach((p,i)=>{const q=P[(i+1)%6];add($("#heart"),"line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],pathLength:1,class:"edge"})});
+P.forEach(p=>add($("#heart"),"circle",{cx:p[0],cy:p[1],r:2.2,class:"st"}));
+function sky(){
+ const n=Math.max(0,Math.min(5,S.step+(S.won?1:0))),lit=n===5?6:n;
+ document.querySelectorAll(".edge").forEach((e,i)=>e.classList.toggle("on",i<lit));
+ document.querySelectorAll(".st").forEach((e,i)=>e.classList.toggle("on",n>0&&i<=lit));
+ $("#boat").style.transform=`translate(${84+n*46}px,182px)`;
+ $("#dawn").style.opacity=n/5;$("#beam").style.opacity=.12+n*.1;
+}
+const save=()=>{try{localStorage.setItem("quest-to-you",JSON.stringify(S))}catch{}};
+function go(step,won=false){S={step,won};save();render();scrollTo({top:0,behavior:"smooth"})}
+const win=()=>go(S.step,true);
+const pol=p=>`<figure class="pol"><img src="${esc(p.src)}" alt="A photo of us, ${esc(p.cap)}"><figcaption>${esc(p.cap)}</figcaption></figure>`;
+const say=t=>{$(".msg").textContent=t};
+const names=["The First Shore","The Torn Picture","The Message in a Bottle","The Dark Water","The Lighthouse Door"];
+const page=(body,intro)=>{play.innerHTML=`<p class="chap">Chapter ${S.step+1} of 5</p><h2>${names[S.step]}</h2><p>${intro}</p>${body}<p class="msg" aria-live="polite"></p>`};
+function render(){
+ stop();stop=()=>{};sky();
+ if(S.step<0){play.innerHTML=`<h1>The Quest to You</h1><p>Two shores, one sea, and a lighthouse that has been left burning for ${esc(C.to)}.</p><p>Five trials lie between here and there. Pass each one and a line of stars will light above you. Reach the far shore, and there is a letter waiting.</p><button class="go">Set sail</button>${C.sample?'<p class="note">Sample story: the memories, answers and letter are placeholders.</p>':""}`;$(".go").onclick=()=>go(0);return}
+ if(S.step>4){play.innerHTML=`<h2>For ${esc(C.to)}</h2><p class="letter">${esc(C.letter)}</p><div class="gal">${[{src:C.photo,cap:"us"},...Object.values(C.pics)].map(pol).join("")}</div><button class="quiet" style="margin-left:0">Sail it again</button>`;$(".quiet").onclick=()=>go(-1);return}
+ if(S.won){const ph=C.pics[S.step];play.innerHTML=`<p class="chap">The stars remember</p><p class="memory">${esc(C.memories[S.step]||"")}</p>${ph?pol(ph):""}<button class="go">Sail on</button>`;$(".go").onclick=()=>go(S.step+1);return}
+ [shore,picture,bottle,water,door][S.step]();
+}
+function shore(){
+ page(`<div class="opts">${C.options.map(o=>`<button>${esc(o)}</button>`).join("")}</div>`,`The tide will only carry someone who remembers. ${esc(C.question)}`);
+ document.querySelectorAll(".opts button").forEach((b,i)=>b.onclick=()=>{if(i===C.answer)win();else{b.className="no";say("The tide pulls back. That is someone else's story.")}});
+}
+function painting(){
+ const c=document.createElement("canvas");c.width=c.height=600;const x=c.getContext("2d");
+ let g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,"#2a1f55");g.addColorStop(.6,"#a4526f");g.addColorStop(1,"#ffc08f");x.fillStyle=g;x.fillRect(0,0,600,600);
+ x.fillStyle="#fcebe6";for(let i=0;i<40;i++){x.beginPath();x.arc(i*151%600,i*67%230,i%4?1.5:3,0,7);x.fill()}
+ x.fillStyle="#ffe6bd";x.beginPath();x.arc(210,250,105,0,7);x.fill();
+ x.fillStyle="#4a2858";x.beginPath();x.moveTo(0,400);x.lineTo(0,350);x.quadraticCurveTo(80,300,190,400);x.fill();x.beginPath();x.moveTo(600,400);x.lineTo(600,300);x.quadraticCurveTo(500,310,420,400);x.fill();
+ x.fillStyle="#3a2d63";x.fillRect(0,400,600,200);x.fillStyle="#ffd08c";for(let i=0;i<9;i++)x.fillRect(210-70+i*6,412+i*19,140-i*12,5);
+ x.fillStyle="#17132f";x.fillRect(250,452,350,16);[290,390,490,580].forEach(a=>x.fillRect(a,460,12,140));
+ // two figures sitting close on the pier
+ const who=(a,h,col,lean)=>{x.save();x.translate(a,454);x.rotate(lean);x.fillStyle=col;x.beginPath();x.moveTo(-30,0);x.quadraticCurveTo(-30,-h,0,-h);x.quadraticCurveTo(30,-h,30,0);x.fill();x.beginPath();x.arc(0,-h-18,23,0,7);x.fill();x.restore()};
+ who(372,92,"#17132f",.1);who(424,80,"#5b2348",-.12);
+ x.fillStyle="#5b2348";x.beginPath();x.ellipse(442,372,17,36,-.15,0,7);x.fill();
+ return c.toDataURL();
+}
+function picture(){
+ page(`<div id="grid"></div><button class="quiet" style="margin-left:0">Glimpse the whole picture</button>`,"A storm has torn something precious. Tap two pieces to trade their places until it is whole.");
+ const img=C.photo||painting();let o=[4,7,0,8,2,6,3,1,5],sel=null,done=false,peek=false;
+ const draw=()=>{const f=document.activeElement?.dataset?.i;$("#grid").innerHTML="";$("#grid").className=done||peek?"whole":"";
+  (peek?[0,1,2,3,4,5,6,7,8]:o).forEach((p,i)=>{const b=document.createElement("button");b.dataset.i=i;b.setAttribute("aria-label",`Place ${i+1}, holding piece ${p+1}`);b.style.backgroundImage=`url(${img})`;b.style.backgroundPosition=`${p%3*50}% ${Math.floor(p/3)*50}%`;if(sel===i)b.className="sel";
+   b.onclick=()=>{if(done||peek)return;if(sel===null)sel=i;else{[o[sel],o[i]]=[o[i],o[sel]];sel=null}done=o.every((v,k)=>v===k);draw();if(done){say("There we are.");const t=setTimeout(win,1600);stop=()=>clearTimeout(t)}};
+   $("#grid").append(b);if(f==i)b.focus({preventScroll:true})})};
+ $(".quiet").onclick=()=>{if(done||peek)return;peek=true;draw();const t=setTimeout(()=>{peek=false;draw()},1500);stop=()=>clearTimeout(t)};
+ draw();
+}
+function bottle(){
+ page(`<form><p class="memory">${esc(C.riddle)}</p><input aria-label="The missing words" placeholder="the missing words" autocomplete="off" autocapitalize="off"><button class="go">Whisper it</button><button type="button" class="quiet">Ask the moon</button></form>`,"Something glints in the waves. The ink has run, and two words are gone.");
+ $("form").onsubmit=e=>{e.preventDefault();$("input").value.trim().toLowerCase().replace(/\s+/g," ")===C.word.toLowerCase()?win():say("The sea stays quiet. Try another word.")};
+ $(".quiet").onclick=()=>say(C.wordHint);
+}
+function water(){
+ page(`<canvas id="sail" width="400" height="500" tabindex="0" aria-label="Sailing game. Move the boat with a finger, mouse or the arrow keys."></canvas><button class="go">Take the helm</button>`,"No moon here. Slide the boat to gather twelve lanterns and light the way. Three knocks against the rocks and the sea turns you back.");
+ const cv=$("#sail"),x=cv.getContext("2d"),btn=$(".go");let raf=0,on=false,bx=200,tx=200,things=[],lamps=0,hull=3,last=0,next=0,t=0,hurt=0;const keys={};
+ const glow=(a,b,r,al)=>{const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,`rgba(255,208,140,${al})`);g.addColorStop(1,"rgba(255,208,140,0)");x.fillStyle=g;x.fillRect(a-r,b-r,2*r,2*r)};
+ const paint=()=>{
+  x.fillStyle="#120f27";x.fillRect(0,0,400,500);glow(bx,420,130+lamps*22,.22+lamps*.025);
+  x.strokeStyle="#5a4a80";x.lineWidth=2;x.lineCap="round";for(let i=0;i<16;i++){const y=(i*37+t*70)%520-10,a=i*113%360;x.beginPath();x.moveTo(a,y);x.quadraticCurveTo(a+12,y-6,a+24,y);x.stroke()}
+  things.forEach(o=>{if(o.rock){x.fillStyle="#6a5a8c";x.beginPath();x.moveTo(o.x-24,o.y+14);x.lineTo(o.x-13,o.y-13);x.lineTo(o.x+3,o.y-20);x.lineTo(o.x+17,o.y-6);x.lineTo(o.x+25,o.y+14);x.fill();x.fillStyle="#9485b3";x.beginPath();x.moveTo(o.x-13,o.y-13);x.lineTo(o.x+3,o.y-20);x.lineTo(o.x-2,o.y+14);x.fill()}
+   else{glow(o.x,o.y,36,.6);x.fillStyle="#ffd08c";x.beginPath();x.roundRect(o.x-8,o.y-11,16,21,5);x.fill();x.fillStyle="#b8506b";x.fillRect(o.x-6,o.y-14,12,3);x.fillRect(o.x-6,o.y+10,12,3)}});
+  x.save();x.translate(bx,425);x.rotate((tx-bx)*.003);if(hurt>0&&Math.floor(t*12)%2)x.globalAlpha=.35;
+  x.fillStyle="#b8506b";x.beginPath();x.moveTo(-27,6);x.lineTo(27,6);x.lineTo(17,23);x.lineTo(-17,23);x.fill();x.fillStyle="#fcebe6";x.beginPath();x.moveTo(1,2);x.lineTo(1,-46);x.lineTo(25,0);x.fill();x.fillStyle="#f0a09a";x.beginPath();x.moveTo(-3,2);x.lineTo(-3,-36);x.lineTo(-21,0);x.fill();x.restore();
+  x.fillStyle="#fcebe6";x.font="700 18px Bellota,Georgia,serif";x.textAlign="left";x.fillText(`Lanterns ${lamps} of 12`,16,30);x.textAlign="right";x.fillText(`Hull ${hull}`,384,30)};
+ const frame=n=>{const d=Math.min(.04,(n-last)/1000);last=n;t+=d;hurt-=d;
+  if(keys.ArrowLeft)tx-=340*d;if(keys.ArrowRight)tx+=340*d;tx=Math.max(28,Math.min(372,tx));bx+=(tx-bx)*Math.min(1,d*10);
+  next-=d;if(next<0){next=.62-lamps*.015;things.push({x:30+Math.random()*340,y:-30,rock:Math.random()<.52})}
+  things=things.filter(o=>{o.y+=(165+lamps*11)*d;if(Math.abs(o.x-bx)<(o.rock?38:36)&&Math.abs(o.y-425)<32){if(!o.rock)lamps++;else if(hurt<=0){hull--;hurt=1.2}else return true;return false}return o.y<530});
+  paint();if(lamps>=12){on=false;return win()}
+  if(hull<=0){on=false;btn.hidden=false;btn.textContent="Try the crossing again";say(`The sea turned you back with ${lamps} lanterns. The light is still on.`);return}
+  raf=requestAnimationFrame(frame)};
+ const steer=e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*400};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);steer(e)};cv.onpointermove=steer;
+ const k=e=>{if(on&&/^Arrow(Left|Right)$/.test(e.key)){keys[e.key]=e.type==="keydown";e.preventDefault()}};addEventListener("keydown",k);addEventListener("keyup",k);
+ btn.onclick=()=>{things=[];lamps=0;hull=3;hurt=0;next=0;on=true;btn.hidden=true;say("");cv.focus({preventScroll:true});cv.scrollIntoView({block:"center",behavior:"smooth"});last=performance.now();raf=requestAnimationFrame(frame)};
+ stop=()=>{cancelAnimationFrame(raf);removeEventListener("keydown",k);removeEventListener("keyup",k)};
+ paint();
+}
+function door(){
+ const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];let d=1,m=1;
+ const dial=(id,l)=>`<div class="dial"><button data-d="${id}" data-v="1" aria-label="${l} later">Later</button><b id="${id}" aria-live="polite"></b><button data-d="${id}" data-v="-1" aria-label="${l} earlier">Earlier</button><span class="note">${l}</span></div>`;
+ page(`<div class="dials">${dial("dd","Day")}${dial("mm","Month")}</div><button class="go">Open the door</button><button class="quiet">I need a hint</button>`,"You made it across. The door is locked with a date that belongs only to the two of us.");
+ const show=()=>{$("#dd").textContent=d;$("#mm").textContent=M[m-1]};show();
+ document.querySelectorAll(".dial button").forEach(b=>b.onclick=()=>{const v=+b.dataset.v;if(b.dataset.d==="dd")d=(d-1+v+31)%31+1;else m=(m-1+v+12)%12+1;show()});
+ $(".go").onclick=()=>d===C.day&&m===C.month?go(5):say("The lock holds. Think of us.");$(".quiet").onclick=()=>say(C.dateHint);
+}
+function start(d){
+ let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem("quest-to-you"))}catch{}
+ if(s&&Number.isInteger(s.step)&&s.step>=-1&&s.step<=5)S={step:s.step,won:!!s.won};render();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
